@@ -1,0 +1,318 @@
+.footer-bg {
+    background-color: $light_blue;
+}
+
+
+
+footer {
+    background-color: $blue02;
+    border-radius: 0px 200px 0 0;
+    padding-top: 160px;
+    margin-right: 192px;
+    position: relative;
+
+    .footer {
+        &__cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 96px;
+
+
+            &-title {
+                @include title;
+                color: #FFFFFF;
+                margin-bottom: 32px;
+            }
+
+            &-text {
+                font-family: 'Gilroy';
+                font-weight: 400;
+                @include font-size(12, 16);
+                line-height: 26px;
+                letter-spacing: 5%;
+                color: #FFFFFF;
+                opacity: 0.6;
+            }
+
+            &-button {
+                display: block;
+                width: 100%;
+                max-width: 220px;
+                padding: 1em;
+                background-color: $light_blue;
+                // padding: 15px 74px;
+                border-radius: 10px;
+                font-family: 'Gilroy';
+                font-weight: 400;
+                @include font-size(12, 16);
+                line-height: 26px;
+                text-align: center;
+                color: #FFFFFF;
+                text-decoration: none;
+                transition: 0.25s ease-in-out;
+
+                &:hover {
+                    background-color: $blue;
+                }
+            }
+        }
+
+        &__line {
+            position: absolute;
+            height: 1px;
+            width: 100%;
+            left: 0;
+            max-width: 1150px;
+            background-color: #FFFFFF;
+            opacity: 0.4;
+            top: 391px;
+        }
+
+        &__content {
+            margin-bottom: 64px;
+            margin-top: 192px;
+            display: flex;
+            align-items: center;
+
+            opacity: 0;
+            animation: footerFadeUp 0.8s ease forwards;
+            animation-delay: 0.2s;
+
+            &-contacts {
+                display: flex;
+                flex-direction: column;
+                margin-right: 120px;
+
+                a {
+                    transition: 0.25s ease-in-out;
+
+                    &:hover {
+                        color: $blue;
+                    }
+                }
+
+                &-logo {
+                    margin-bottom: 33px;
+
+                    a {
+                        display: flex;
+                        align-items: center;
+                        text-decoration: none;
+                        font-family: 'Gilroy';
+                        font-weight: 600;
+                        @include font-size(20, 28);
+                        line-height: 46px;
+                        letter-spacing: 2%;
+                        color: #FFFFFF;
+
+                    }
+                }
+
+                &-item {
+                    margin-bottom: 24px;
+                    font-family: 'Gilroy';
+                    font-weight: 400;
+                    @include font-size(12, 16);
+                    line-height: 26px;
+                    letter-spacing: 5%;
+                    color: #FFFFFF;
+                    text-decoration: none;
+                }
+            }
+
+            &-nav {
+                display: flex;
+                flex-direction: column;
+                margin-right: 80px;
+
+                &-title {
+                    margin-bottom: 32px;
+                    font-family: 'Gilroy';
+                    font-weight: 600;
+                    @include font-size(15, 20);
+                    line-height: 30px;
+                    letter-spacing: 5%;
+                    color: #FFFFFF;
+                }
+
+                &-link {
+                    margin-bottom: 16px;
+                    color: #FFFFFF;
+                    text-decoration: none;
+                    font-family: 'Gilroy';
+                    font-weight: 400;
+                    @include font-size(12, 16);
+                    line-height: 26px;
+                    letter-spacing: 5%;
+                }
+            }
+
+            &-social {
+                display: flex;
+                flex-direction: column;
+
+                &-title {
+                    margin-bottom: 32px;
+                    font-family: 'Gilroy';
+                    font-weight: 600;
+                    @include font-size(15, 20);
+                    line-height: 30px;
+                    letter-spacing: 5%;
+                    color: #FFFFFF;
+                }
+
+                &-link {
+                    margin-bottom: 16px;
+                    color: #FFFFFF;
+                    text-decoration: none;
+                    font-family: 'Gilroy';
+                    font-weight: 400;
+                    @include font-size(12, 16);
+                    line-height: 26px;
+                    letter-spacing: 5%;
+
+                }
+            }
+
+            a {
+                position: relative;
+                transition: color 0.25s ease-in-out, transform 0.25s ease;
+
+                &:hover {
+                    color: $blue;
+                    transform: translateX(4px);
+
+                    ::after {
+                        transform: scaleX(1);
+                    }
+                }
+            }
+        }
+
+        &__copyright {
+            color: #FFFFFF;
+            opacity: 0.4;
+            font-family: 'Gilroy';
+            font-weight: 400;
+            @include font-size(12, 16);
+            line-height: 26px;
+            letter-spacing: 5%;
+        }
+    }
+
+    @include mobile {
+        width: 100%;
+        padding: 8px 20px;
+        border-radius: 0px 100px 0 0;
+
+        .footer {
+            &__cta {
+                margin-bottom: 1em;
+                flex-direction: column;
+                align-items: start;
+
+                &-text {
+                    margin-bottom: 1em;
+                }
+
+                &-title {
+                    line-height: 100%;
+                }
+            }
+
+            &__line {
+                top: auto;
+            }
+
+            &__content {
+                flex-wrap: wrap;
+                margin-top: 2em;
+                justify-content: space-between;
+
+
+                &-contacts {
+                    margin: 0 0 1em 0;
+
+                    &-item {
+                        margin-bottom: 0;
+                    }
+                }
+
+                &-nav {
+                    margin: 0 0 1em 0;
+
+                    &-title {
+                        margin-bottom: 0;
+                    }
+
+                    &-link {
+                        margin-bottom: 0;
+                    }
+                }
+
+                &-social {
+                    margin: 0 0 1em 0;
+
+                    &-title {
+                        margin-bottom: 0;
+                    }
+
+                    &-link {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    @include tablet {
+        padding: 48px 32px;
+        width: 100%;
+        padding: 8px 20px;
+        border-radius: 0px 100px 0 0;
+
+        .footer {
+            &__cta {
+                margin-bottom: 1em;
+                flex-direction: column;
+                align-items: start;
+
+                &-text {
+                    margin-bottom: 1em;
+                }
+
+                &-title {
+                    line-height: 100%;
+                }
+            }
+
+            &__line {
+                top: auto;
+            }
+
+            &__content {
+                flex-wrap: wrap;
+                margin-top: 2em;
+                justify-content: space-between;
+
+
+                &-contacts {
+                    margin: 0;
+                }
+
+                &-nav {
+                    margin: 0;
+                }
+
+                &-nav {
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    @include desktop {
+        padding: 96px 160px 64px 160px;
+    }
+}

@@ -1,0 +1,188 @@
+.what_we_do {
+    position: relative;
+
+    &__content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 120px;
+        align-items: start;
+        min-height: 1200px;
+    }
+
+    &__title {
+        color: $blue02;
+        @include title;
+    }
+
+    &__cards {
+        position: absolute;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 100px;
+        padding-left: 80px;
+    }
+
+    &__card {
+        background: #FFFFFF;
+        max-width: 380px;
+        max-height: 537px;
+        min-height: 525px;
+        border-radius: 10px;
+        padding: 48px;
+        box-shadow: 5px 20px 50px 0px #1070B133;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        &-title {
+            font-family: 'Gilroy';
+            font-weight: 600;
+            @include font-size (15, 20);
+            line-height: 30px;
+            letter-spacing: 5%;
+            color: $blue;
+        }
+
+        &-text {
+            font-family: 'Gilroy';
+            font-weight: 400;
+            @include font-size(12, 16);
+            line-height: 26px;
+            letter-spacing: 5%;
+            color: $blue;
+            opacity: 0.6;
+        }
+
+        &-link {
+            a {
+                display: inline-flex;
+                align-items: center;
+                gap: 24px;
+                font-family: 'Gilroy';
+                font-weight: 600;
+                @include font-size(12, 14);
+                line-height: 30px;
+                letter-spacing: 5%;
+                color: $light_blue;
+                text-decoration: none;
+                transition: color 0.25s ease-in-out;
+
+                &::after {
+                    content: "";
+                    width: 24px;
+                    height: 24px;
+                    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z' fill='%235A98D0'/%3E%3C/svg%3E");
+                    background-repeat: no-repeat;
+                    background-size: contain;
+                    transition: transform 0.25s ease, filter 0.25s ease;
+                }
+
+                &:hover {
+                    color: $blue;
+
+                    &::after {
+                        transform: translateX(6px);
+                        filter: brightness(0.6);
+                    }
+                }
+
+            }
+        }
+
+    }
+
+    &__card:nth-child(1) {
+        grid-column: 2;
+
+        .what_we_do__card-image {
+            margin-top: -70px;
+        }
+    }
+
+    &__card:nth-child(2) {
+        grid-column: 1;
+        margin-top: -308px;
+    }
+
+    &__card:nth-child(3) {
+        grid-column: 2;
+    }
+
+    @include mobile {
+        padding: 8px 20px;
+
+        &__title {
+            line-height: 100%;
+            margin-bottom: 1em;
+        }
+
+        &__content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        &__cards {
+            align-items: center;
+            display: flex;
+            padding: 0;
+            flex-direction: column;
+            position: static;
+            gap: 0;
+        }
+
+        &__card {
+            margin-bottom: 20px;
+            width: 100%;
+            padding: 1em;
+            height: 100%;
+            min-height: fit-content;
+        }
+
+        &__card:nth-child(2) {
+            margin-top: 0;
+        }
+
+        .what_we_do__card:first-child .what_we_do__card-image {
+            margin-top: 0px;
+        }
+    }
+
+    @include tablet {
+        padding: 48px 32px;
+
+        &__title {
+            line-height: 100%;
+            margin-bottom: 1em;
+        }
+
+        &__content {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+        }
+
+        &__cards {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+            // flex-direction: column;
+            position: static;
+            gap: 0;
+
+        }
+
+        &__card {
+            max-width: 300px;
+            margin: 1em;
+        }
+
+        &__card:nth-child(2) {
+            margin-top: 0;
+        }
+    }
+
+    @include desktop {
+        padding: 180px 213px 180px 213px;
+    }
+}

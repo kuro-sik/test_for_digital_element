@@ -1,0 +1,89 @@
+.hero {
+    background: linear-gradient(0deg, #98C3E8 8.84%, rgba(152, 195, 232, 0) 31.12%), url(./../../dist/images/illustration.png) no-repeat 95%;
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        justify-content: center;
+        align-items: start
+    }
+
+    &__title {
+        @include font-size(26, 64);
+        font-family: 'Galien';
+        font-weight: 700;
+        color: $blue;
+    }
+
+    &__text {
+        @include font-size(12, 16);
+        line-height: 1.5;
+        color: $blue;
+        opacity: 0.6;
+        margin-bottom: 2em;
+    }
+
+    &__button {
+        text-align: center;
+        max-width: 220px;
+        align-items: start;
+
+        a {
+            padding: 12px 48px;
+            text-decoration: none;
+            background: $light_blue;
+            border-radius: 10px;
+            max-width: 220px;
+            box-shadow: 5px 10px 20px 0px #356EAD33;
+            color: #FFFFFF;
+            @include font-size(14, 16);
+            transition: 0.25s ease-in-out;
+
+            &:hover {
+                background-color: $blue;
+            }
+        }
+    }
+
+    @include desktop {
+        padding: 0px 213px 0px 213px;
+
+        &__content {
+            min-height: 800px;
+            max-width: 510px;
+        }
+
+        &__title {
+            line-height: 74px;
+        }
+    }
+
+    @include tablet {
+        background: linear-gradient(0deg, #98C3E8 8.84%, rgba(152, 195, 232, 0) 31.12%);
+        padding: 48px 32px;
+
+        &__title {
+            line-height: 100%;
+        }
+    }
+
+    @include mobile {
+        background: linear-gradient(0deg, #98C3E8 8.84%, rgba(152, 195, 232, 0) 31.12%);
+        padding: 8px 20px;
+
+        &__title {
+            line-height: 100%;
+        }
+
+        &__text {
+            margin-bottom: 1em;
+        }
+
+        &__button {
+            padding: 10px 20px;
+            max-width: max-content;
+            margin-bottom: 1em;
+        }
+    }
+}

@@ -1,0 +1,147 @@
+.our_client {
+    background-color: $light_blue;
+    border-radius: 200px 0 0 0;
+
+    &__text {
+        display: flex;
+        margin-bottom: 111px;
+
+        &-title {
+            @include title;
+            color: #FFFFFF;
+            margin-right: 97px;
+        }
+
+        &-description {
+            font-family: 'Gilroy';
+            font-weight: 400;
+            @include font-size(12, 16);
+            line-height: 26px;
+            letter-spacing: 5%;
+            color: #FFFFFF;
+            opacity: 0.6;
+        }
+    }
+
+    &__logos {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+
+        &-logo {
+            font-family: 'Gilroy';
+            font-weight: 600;
+            @include font-size(15, 20);
+            line-height: 46px;
+            letter-spacing: 2%;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            padding: 20px;
+            text-align: center;
+        }
+
+
+        &-btn {
+            display: flex;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+
+            a {
+                padding: 20px;
+                background-color: #4E86BB;
+                color: #FFFFFF;
+                font-family: 'Gilroy';
+                font-weight: 600;
+                @include font-size(15, 20);
+                line-height: 46px;
+                text-align: center;
+                width: 100%;
+                height: 100%;
+                text-decoration: none;
+                transition: 0.25s ease-in-out;
+
+                &:hover {
+                    background-color: $blue;
+                }
+            }
+        }
+
+        &-logo:nth-child(-1n+3) {
+            border-right: 1px solid #95B6D6;
+            border-bottom: 1px solid #95B6D6;
+        }
+
+        &-logo:nth-child(4) {
+            border-bottom: 1px solid #95B6D6;
+        }
+
+        &-logo:nth-child(5) {
+            border-right: 1px solid #95B6D6;
+        }
+
+        &-logo:nth-child(6) {
+            border-right: 1px solid #95B6D6;
+        }
+
+        &-logo:nth-child(7) {
+            border-right: 1px solid #95B6D6;
+        }
+    }
+
+    @include mobile {
+        width: 100%;
+        padding: 8px 20px;
+        border-radius: 50px 0 0 0;
+
+        &__text {
+            flex-direction: column;
+            margin-bottom: 1em;
+
+            &-title {
+                margin-right: 0;
+            }
+        }
+
+        &__logos {
+            display: flex;
+            flex-direction: column;
+
+            &-logo {
+                border: none !important;
+            }
+        }
+
+    }
+
+    @include tablet {
+        padding: 48px 32px;
+
+        width: 100%;
+        padding: 8px 20px;
+        border-radius: 50px 0 0 0;
+
+        &__text {
+            flex-direction: column;
+            margin-bottom: 1em;
+
+            &-title {
+                margin-right: 0;
+            }
+        }
+
+        &__logos {
+            display: flex;
+            flex-direction: column;
+
+            &-logo {
+                border: none !important;
+            }
+        }
+    }
+
+    @include desktop {
+        padding: 96px 213px 125px 213px;
+    }
+}

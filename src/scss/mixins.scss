@@ -1,0 +1,64 @@
+$bp-mobile: 425px;
+$bp-tablet: 428px;
+$bp-desktop: 1024px;
+$blue: #1F3F68;
+$blue02: #316099;
+$light_blue: #5A98D0;
+$blue03: #356EAD;
+
+@mixin font-size($minFont, $maxFont, $minBreakpoint: 320, $maxBreakpoint: 1254) {
+  $maxLessOne: $maxBreakpoint - 1;
+
+  $avg: calc(($maxFont + $minFont) / 2);
+
+  font-size: #{$minFont}px;
+
+  @media (min-width: #{$minBreakpoint}px) and (max-width: #{$maxLessOne}px) {
+
+    font-size: #{$avg}px;
+
+    font-size: calc(#{$minFont}px + (#{$maxFont} - #{$minFont}) * (100vw - #{$minBreakpoint}px) / (#{$maxBreakpoint} - #{$minBreakpoint}))
+  }
+
+  @media (min-width: #{$maxBreakpoint}px) {
+    font-size: #{$maxFont}px;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $bp-tablet) and (max-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin title {
+  font-family: 'Gilroy';
+  font-weight: 600;
+  @include font-size(26, 36);
+  line-height: 46px;
+  letter-spacing: 5%;
+}
+
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
